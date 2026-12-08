@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matheus Braz — UI/UX Designer & Branding · MB Design e Desenvolvimento</title>
 <meta name="description" content="Portfólio de Matheus Braz, UI/UX Designer e co-fundador da MB Design e Desenvolvimento. Identidade visual, landing pages e soluções digitais sob medida.">
-<link rel="icon" href="public/images/logo.png">
+<link rel="icon" href="./public/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
@@ -29,12 +29,12 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 #bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ac);width:0}
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad);mix-blend-mode:difference}
-nav .lg{display:flex;align-items:center;gap:12px;font:700 15px var(--d)}nav .lg img{width:30px;height:30px;object-fit:contain}
+nav .lg{display:flex;align-items:center;gap:12px;font:700 15px var(--d)}nav .lg img{width:30px;height:30px;object-fit:contain}.sig{display:flex;flex-direction:column;line-height:1.1}.sig b{font:700 15px var(--d)}.sig i{font:300 11px var(--b);font-style:normal;letter-spacing:.06em;opacity:.7}
 nav ul{display:flex;gap:32px;list-style:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 nav a:hover{opacity:.6}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px var(--pad) 48px;position:relative}
-.hero h1{font-size:clamp(52px,12.5vw,220px)}
+.hero h1{font-size:clamp(40px,9.6vw,170px)}
 .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--fg)}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
 .hero p{max-width:460px;color:var(--mute);font-size:clamp(15px,1.3vw,18px)}
@@ -82,8 +82,27 @@ footer{padding:clamp(90px,14vw,200px) var(--pad) 32px;border-top:1px solid var(-
 footer h2{font-size:clamp(48px,11vw,190px);margin:24px 0 48px}
 footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .bt{display:flex;justify-content:space-between;margin-top:clamp(80px,10vw,150px);font-size:13px;color:var(--mute);flex-wrap:wrap;gap:12px}
+/* case view */
+#cv{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;display:none;clip-path:inset(100% 0 0 0)}
+#cv.open{display:block}
+#cvx{position:fixed;top:20px;right:var(--pad);z-index:5;background:rgba(10,10,10,.7);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-size:13px}
+#cvx:hover{background:var(--fg);color:#000}
+.cw{max-width:1280px;margin:0 auto;padding:90px var(--pad) 40px}
+.cw .bn{background:#111;border-radius:6px;overflow:hidden}.cw .bn img{width:100%;height:auto;max-height:82vh;object-fit:contain;margin:0 auto}
+.meta{display:grid;grid-template-columns:1fr 1fr 3fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);margin-bottom:clamp(50px,7vw,100px);font-size:14px}
+.meta span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.cw h1{font-size:clamp(40px,7vw,110px);margin-bottom:clamp(40px,6vw,80px)}
+.cw h5{font:500 12px var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:18px}
+.cw .one{max-width:760px;margin-bottom:clamp(50px,7vw,100px)}.cw .one p{font-size:clamp(17px,1.5vw,21px);line-height:1.7;color:#cfccc6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);padding-block:clamp(40px,5vw,70px);border-block:1px solid var(--line);margin-bottom:clamp(50px,7vw,100px)}
+.two p{font-size:clamp(16px,1.3vw,19px);color:#cfccc6}
+.cw .gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+.cw .grid{columns:3 280px;column-gap:16px}
+.it{break-inside:avoid;margin-bottom:16px;overflow:hidden;border-radius:4px;cursor:none;background:#151515}
+.it img{width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.8,.2,1)}.it:hover img{transform:scale(1.04)}
+.nxt{display:block;text-align:center;padding:clamp(70px,10vw,140px) 0 40px;border-top:1px solid var(--line);margin-top:clamp(50px,7vw,100px)}.nxt h3{font-size:clamp(36px,7vw,110px);margin-top:14px}
 /* lightbox */
-#lb{position:fixed;inset:0;z-index:90;background:rgba(5,5,5,.96);display:none;flex-direction:column;opacity:0}
+#lb{position:fixed;inset:0;z-index:95;background:rgba(5,5,5,.96);display:none;flex-direction:column;opacity:0}
 #lb.open{display:flex}
 #lb .top{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 #lb .st{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 var(--pad);position:relative;cursor:none}
@@ -99,29 +118,29 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 #cur.s{width:56px;height:56px;margin:-28px 0 0 -28px}
 @media(hover:none){#cur{display:none}.case,.it,#lb *{cursor:pointer!important}}
 @media(hover:hover){a,button{cursor:none}}
-@media(max-width:860px){nav ul{display:none}.ab{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.case:nth-of-type(even){width:100%}.grid{columns:2 150px}#lb .th{display:none}}
+@media(max-width:860px){.meta,.two{grid-template-columns:1fr}.cw .grid{columns:2 150px}nav ul{display:none}.ab{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.case:nth-of-type(even){width:100%}.grid{columns:2 150px}#lb .th{display:none}}
 @media(prefers-reduced-motion:reduce){.mq div{animation:none}}
 </style>
 </head>
 <body class="lock">
 
-<div id="pre"><div class="in"><img src="public/images/logo.png" alt="MB"><div id="cnt">0</div></div>
-<div class="sg lbl"><span>Matheus Braz</span><span>Portfólio ©2026</span></div><div id="bar"></div></div>
+<div id="pre"><div class="in"><img src="./public/images/logo.png" alt="MB"><div id="cnt">0</div></div>
+<div class="sg lbl"><span>MB Design<br>e Desenvolvimento</span><span>Portfólio ©2026</span></div><div id="bar"></div></div>
 <div id="cur"></div>
 
 <nav>
-<a class="lg" href="#top"><img src="public/images/logo.png" alt="Logo MB Design">MB</a>
-<ul><li><a href="#cases">Cases</a></li><li><a href="#arquivo">Arquivo</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
+<a class="lg" href="#top"><img src="./public/images/logo.png" alt="Logo MB Design"><span class="sig"><b>MB Design</b><i>e Desenvolvimento</i></span></a>
+<ul><li><a href="#cases">Cases</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#contato">Contato</a></li></ul>
 </nav>
 
 <main id="top">
 <header class="hero">
-<span class="lbl" data-r>UI/UX Designer · Branding — Brasil</span>
-<h1 class="d" style="margin-top:24px"><span class="mask"><span data-h>Matheus</span></span><span class="mask"><span data-h><em>Braz</em> &amp; MB</span></span></h1>
+<span class="lbl" data-r>MB Design e Desenvolvimento — Matheus Braz &amp; Breno Lopes</span>
+<h1 class="d" style="margin-top:24px"><span class="mask"><span data-h>Estilo. Inovação.</span></span><span class="mask"><span data-h>UI/UX. Sob Medida.</span></span><span class="mask"><span data-h><em>&amp; muito mais</em></span></span></h1>
 <div class="row">
-<div data-r><p>Co-fundador da <b style="color:var(--fg);font-weight:400">MB Design e Desenvolvimento</b>. Criamos interfaces, identidades e experiências digitais sob medida que posicionam marcas com clareza e presença.</p>
+<div data-r><p>Interfaces, identidades visuais, landing pages e soluções digitais sob medida, criadas por Matheus Braz e Breno Lopes.</p>
 <div class="tags"><span>UI/UX</span><span>Identidade Visual</span><span>Landing Pages</span><span>Soluções Digitais</span></div></div>
-<div data-r class="mag"><a class="btn" href="#cases">Ver trabalhos ↓</a></div>
+<div data-r class="mag"><a class="btn" href="#cases">Explore nossos projetos ↗</a></div>
 </div>
 </header>
 <div class="mq"><div>UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i>UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div></div>
@@ -131,21 +150,15 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 <div id="cases-list"></div>
 </section>
 
-<section class="sec" id="arquivo" style="padding-top:0">
-<div class="hd"><h2 class="d"><span class="mask"><span data-h>Arquivo</span></span></h2><span class="lbl" data-r>(03) Todas as peças</span></div>
-<div class="flt" id="flt"></div>
-<div class="grid" id="grid"></div>
-</section>
-
 <section class="sec" id="sobre" style="border-top:1px solid var(--line)">
 <div class="ab">
-<div><span class="lbl">(04) Sobre</span>
+<div><span class="lbl">(03) Sobre</span>
 <h2 class="d"><span class="mask"><span data-h>Dois olhares,</span></span><span class="mask"><span data-h>um estúdio.</span></span></h2>
 <p data-r><b>Matheus Braz</b> é UI/UX Designer e especialista em branding. Transforma estratégia em interfaces e identidades com acabamento refinado.</p>
 <p data-r>Ao lado de <b>Breno Lopes</b>, seu sócio, fundou a <b>MB Design e Desenvolvimento</b>: design e código no mesmo time, do conceito ao produto no ar.</p></div>
 <div class="ppl">
-<div class="pp"><div class="ph"><img data-px src="public/images/matheus.avif" alt="Matheus Braz" loading="lazy"></div><h4>Matheus Braz</h4><span>UI/UX · Branding</span></div>
-<div class="pp"><div class="ph"><img data-px src="public/images/breno.avif" alt="Breno Lopes" loading="lazy"></div><h4>Breno Lopes</h4><span>Sócio · MB Design e Desenvolvimento</span></div>
+<div class="pp"><div class="ph"><img data-px src="./public/images/matheus.avif" alt="Matheus Braz" loading="lazy"></div><h4>Matheus Braz</h4><span>UI/UX · Branding</span></div>
+<div class="pp"><div class="ph"><img data-px src="./public/images/breno.avif" alt="Breno Lopes" loading="lazy"></div><h4>Breno Lopes</h4><span>Sócio · MB Design e Desenvolvimento</span></div>
 </div></div>
 <div class="svc">
 <div data-r><span class="lbl">01</span><b>UI/UX Design</b><p>Interfaces claras, testadas e feitas para converter.</p></div>
@@ -157,7 +170,7 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 </main>
 
 <footer id="contato">
-<span class="lbl">(05) Contato</span>
+<span class="lbl">(04) Contato</span>
 <h2 class="d"><span class="mask"><span data-h>Vamos criar</span></span><span class="mask"><span data-h>algo grande?</span></span></h2>
 <div class="cta">
 <span class="mag"><a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp ↗</a></span>
@@ -166,6 +179,7 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 <div class="bt"><span>© 2026 Matheus Braz · MB Design e Desenvolvimento</span><a href="#top">Voltar ao topo ↑</a></div>
 </footer>
 
+<div id="cv" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Case study"><button id="cvx">Fechar ✕</button><div class="cw" id="cw"></div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Galeria do case">
 <div class="top"><span id="lbt"></span><button id="lbx">Fechar ✕</button></div>
 <div class="st"><img id="lbi" alt=""></div>
@@ -178,26 +192,50 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 <script>
 /* ===== CONFIG: ajuste seus contatos aqui ===== */
 const CONFIG={whatsapp:'5561999999999',email:'contato@mbdesign.com.br',msg:'Olá Matheus! Vi seu portfólio e gostaria de conversar sobre um projeto.'};
-const IMG='public/images/',pad=n=>String(n).padStart(2,'0');
+const IMG='./public/images/',pad=n=>String(n).padStart(2,'0');
 const rng=(p,n,ext='png')=>Array.from({length:n},(_,i)=>`${IMG}${p}-${pad(i+1)}.${ext}`);
 const CASES=[
- {id:'pericia',title:'Perícia Menezes',meta:'Identidade Visual · 13 peças',cover:IMG+'pericia-menezes-01.png',items:rng('pericia-menezes',13).map(s=>({s,c:'pericia',t:'Perícia Menezes'}))},
- {id:'patrick',title:'Patrick',meta:'Social Media · Posts &amp; Stories',cover:IMG+'patrick-capa.png',items:[{s:IMG+'patrick-capa.png',c:'posts',t:'Patrick · Capa'},...rng('patrick-post',6).map(s=>({s,c:'posts',t:'Patrick · Post'})),...rng('patrick-story',3).map(s=>({s,c:'stories',t:'Patrick · Story'}))]}
+ {title:'Perícia Menezes',cat:'Branding',year:'2025',tags:'Identidade Visual · Branding · Automotivo',cover:IMG+'pericia-menezes-01.png',
+  about:'A Perícia Menezes é uma empresa especializada em soluções automotivas, oferecendo vistoria cautelar, perícia judicial, serviços de mecânica e consultoria na compra e venda de veículos. Mais do que prestar serviços técnicos, a marca nasceu com o propósito de transmitir segurança, confiança e credibilidade em cada etapa do processo. Seu foco está em auxiliar clientes e parceiros a tomar decisões mais seguras, seja na hora de adquirir um veículo, comprovar sua integridade ou em demandas judiciais. A identidade visual desenvolvida reflete esse posicionamento: sólida, minimalista e premium, traduzindo a seriedade e a transparência que a Perícia Menezes entrega em todos os seus atendimentos.',
+  challenge:'Elevar a percepção de autoridade, confiança e transparência em serviços técnicos e demandas judiciais no setor automotivo.',
+  solution:'Criação de identidade visual minimalista e premium que transmite segurança e credibilidade em cada ponto de contato.',
+  items:rng('pericia-menezes',13).map(s=>({s,t:'Perícia Menezes'}))},
+ {title:'Sathler & Spindola Advocacia',cat:'Social Media',year:'2026',tags:'Social Media · Direção Criativa · Estratégia de Conteúdo · Posicionamento Digital',cover:IMG+'patrick-capa.png',
+  about:'Projeto de posicionamento digital voltado para a consolidação da presença online da Sathler & Spindola Advocacia. O trabalho envolveu estratégia de conteúdo, direção criativa, padronização visual e comunicação institucional, transformando temas jurídicos complexos em conteúdos acessíveis, profissionais e alinhados aos objetivos de crescimento e autoridade do escritório.',
+  challenge:'Traduzir temas jurídicos técnicos e sensíveis (como direito tributário, prevenção de crises e conflitos empresariais) para o ambiente digital de forma clara e acessível, sem cair em linguagem excessivamente formal ou genérica e mantendo a sobriedade e a autoridade exigidas pelo setor jurídico.',
+  solution:'Estruturação de direção criativa, padronização visual e estratégia de conteúdo editorial para feed e stories, equilibrando estética sóbria, hierarquia tipográfica clara e mensagens diretas que comunicam posicionamento, confiança e proximidade com o público.',
+  items:[...rng('patrick-post',6).map(s=>({s,t:'Sathler & Spindola · Post'})),...rng('patrick-story',3).map(s=>({s,t:'Sathler & Spindola · Story'}))]}
 ];
-const FILTERS=[['all','Todos'],['pericia','Perícia Menezes'],['posts','Patrick Posts'],['stories','Patrick Stories']];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 /* links */
 $('#wa').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.msg)}`;
 $('#ml').href=`mailto:${CONFIG.email}`;
 
-/* render cases */
-$('#cases-list').innerHTML=CASES.map((c,i)=>`<a class="case" href="#" data-case="${i}" data-cur="Ver Case"><div class="im"><img data-px src="${c.cover}" alt="Capa do case ${c.title}" ${i?'loading="lazy"':''}></div><div class="mt"><h3 class="d">${c.title}</h3><span>${c.meta}</span></div></a>`).join('');
+/* cards */
+$('#cases-list').innerHTML=CASES.map((c,i)=>`<a class="case" href="#" data-case="${i}" data-cur="Ver Case"><div class="im"><img data-px src="${c.cover}" alt="Capa do case ${c.title}" ${i?'loading="lazy"':''}></div><div class="mt"><h3 class="d">${c.title}</h3><span>${c.cat} · ${c.year}</span></div></a>`).join('');
 
-/* render archive */
-const ALL=CASES.flatMap(c=>c.items);
-$('#flt').innerHTML=FILTERS.map(([k,l],i)=>`<button class="${i?'':'on'}" data-f="${k}">${l}</button>`).join('');
-$('#grid').innerHTML=ALL.map((p,i)=>`<div class="it" data-i="${i}" data-c="${p.c}" data-cur="Ampliar"><img src="${p.s}" alt="${p.t}" loading="lazy"><small>${p.t}</small></div>`).join('');
+/* case study view */
+const cv=$('#cv'),cw=$('#cw');let cur_i=0;
+function caseHTML(i){const c=CASES[i],n=CASES[(i+1)%CASES.length];
+ return `<h1 class="d">${c.title}</h1>
+ <div class="bn"><img src="${c.cover}" alt="Imagem principal do case ${c.title}"></div>
+ <div class="meta"><div><span>Categoria</span>${c.cat}</div><div><span>Ano</span>${c.year}</div><div><span>Serviços</span>${c.tags}</div></div>
+ <div class="one"><h5>Sobre o projeto</h5><p>${c.about}</p></div>
+ <div class="two"><div><h5>O desafio</h5><p>${c.challenge}</p></div><div><h5>A solução</h5><p>${c.solution}</p></div></div>
+ <div class="gh"><h5 style="margin:0">Peças do projeto</h5><span class="lbl">${pad(c.items.length)} peças</span></div>
+ <div class="grid">${c.items.map((p,k)=>`<div class="it" data-k="${k}" data-cur="Ampliar"><img src="${p.s}" alt="${p.t} ${k+1}" loading="lazy"></div>`).join('')}</div>
+ <a class="nxt" href="#" data-next="${(i+1)%CASES.length}" data-cur="Próximo"><span class="lbl">Próximo case</span><h3 class="d">${n.title}</h3></a>`;}
+function openCase(i){cur_i=i;cw.innerHTML=caseHTML(i);cv.scrollTop=0;cv.classList.add('open');
+ document.body.classList.add('lock');window.lenis&&lenis.stop();
+ gsap.fromTo(cv,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1,ease:'power4.inOut'});
+ gsap.from('#cw > *',{y:50,opacity:0,duration:1,stagger:.08,delay:.5,ease:'power3.out'});}
+function closeCase(){gsap.to(cv,{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'power4.inOut',onComplete:()=>{cv.classList.remove('open');document.body.classList.remove('lock');window.lenis&&lenis.start()}});}
+$('#cvx').onclick=closeCase;
+$$('.case').forEach(el=>el.onclick=e=>{e.preventDefault();openCase(+el.dataset.case)});
+cw.addEventListener('click',e=>{const n=e.target.closest('[data-next]'),it=e.target.closest('.it');
+ if(n){e.preventDefault();cw.innerHTML=caseHTML(+n.dataset.next);cur_i=+n.dataset.next;cv.scrollTo({top:0});gsap.from('#cw > *',{y:40,opacity:0,duration:.8,stagger:.06})}
+ else if(it)open(CASES[cur_i].items,+it.dataset.k)});
 
 /* lightbox */
 let set=[],idx=0;const lb=$('#lb'),lbi=$('#lbi');
@@ -207,29 +245,19 @@ function show(i,anim=true){idx=(i+set.length)%set.length;const p=set[idx];
  $$('#lbh img').forEach((t,k)=>t.classList.toggle('on',k===idx));
  const a=$('#lbh img.on');a&&a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}
 function open(items,i){set=items;$('#lbh').innerHTML=set.map((p,k)=>`<img src="${p.s}" alt="" loading="lazy" data-k="${k}">`).join('');
- lb.classList.add('open');document.body.classList.add('lock');window.lenis&&lenis.stop();
+ lb.classList.add('open');
  gsap.to(lb,{opacity:1,duration:.4});show(i,false);}
-function close(){gsap.to(lb,{opacity:0,duration:.3,onComplete:()=>{lb.classList.remove('open');document.body.classList.remove('lock');window.lenis&&lenis.start()}});}
+function close(){gsap.to(lb,{opacity:0,duration:.3,onComplete:()=>lb.classList.remove('open')});}
 $('#lbx').onclick=close;$('#pv').onclick=()=>show(idx-1);$('#nx').onclick=()=>show(idx+1);
 $('#lbh').onclick=e=>e.target.dataset.k&&show(+e.target.dataset.k);
 lbi.onclick=()=>show(idx+1);
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
-$$('.case').forEach(el=>el.onclick=e=>{e.preventDefault();open(CASES[el.dataset.case].items,0)});
-$$('.it').forEach(el=>el.onclick=()=>{const vis=$$('.it').filter(x=>x.style.display!=='none');open(vis.map(x=>ALL[x.dataset.i]),vis.indexOf(el))});
-
-/* filter */
-$('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;
- $$('#flt button').forEach(x=>x.classList.toggle('on',x===b));
- const f=b.dataset.f;
- gsap.to('.it',{opacity:0,y:20,duration:.25,onComplete:()=>{$$('.it').forEach(x=>x.style.display=(f==='all'||x.dataset.c===f)?'':'none');
-  gsap.fromTo('.it',{opacity:0,y:30},{opacity:1,y:0,duration:.6,stagger:.04,ease:'power3.out',onComplete:()=>ScrollTrigger.refresh()})}})};
-
+addEventListener('keydown',e=>{if(!lb.classList.contains('open')){if(e.key==='Escape'&&cv.classList.contains('open'))closeCase();return}if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
 /* cursor + magnetic */
 const cur=$('#cur');let mx=0,my=0;
 if(matchMedia('(hover:hover)').matches){
  const xs=gsap.quickTo(cur,'x',{duration:.35,ease:'power3'}),ys=gsap.quickTo(cur,'y',{duration:.35,ease:'power3'});
  addEventListener('mousemove',e=>{xs(e.clientX);ys(e.clientY)});
- document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur],a,button,#lb img');
+ document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cur],a,button,#lb img,#cvx');
   if(t&&t.dataset.cur){cur.className='v';cur.textContent=t.dataset.cur}
   else if(e.target.closest('#lb .st')){cur.className='v';cur.textContent='Próximo'}
   else if(t){cur.className='s';cur.textContent=''}else{cur.className='';cur.textContent=''}});
@@ -253,8 +281,7 @@ function scrollFx(){
  $$('[data-r]').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
  $$('[data-px]').forEach(img=>gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
  $$('.case').forEach(c=>gsap.from(c,{y:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 88%'}}));
- gsap.to('nav',{scrollTrigger:{start:200,onEnter:()=>gsap.to('nav',{yPercent:-100,duration:.4,overwrite:true}),onLeaveBack:()=>gsap.to('nav',{yPercent:0,duration:.4,overwrite:true})}});
- let last=0;ScrollTrigger.create({start:200,onUpdate:s=>{if(s.scroll()<200)return;gsap.to('nav',{yPercent:s.direction===1?-100:0,duration:.4,overwrite:true})}});
+ScrollTrigger.create({start:200,onUpdate:s=>{if(s.scroll()<200)return;gsap.to('nav',{yPercent:s.direction===1?-100:0,duration:.4,overwrite:true})}});
 }
 scrollFx();
 
