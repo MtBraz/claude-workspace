@@ -15,7 +15,7 @@
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--bg);color:var(--fg);font:300 16px/1.6 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.lock{overflow:hidden}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit;background:none;border:0}button{cursor:pointer}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit;background:none;border:0;touch-action:manipulation}button{cursor:pointer}
 .d{font-family:var(--d);font-weight:800;letter-spacing:-.04em;line-height:.92;text-transform:uppercase}
 .sec{padding:clamp(90px,14vw,200px) var(--pad)}
 .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
@@ -39,7 +39,8 @@ nav a:hover,nav button:hover{opacity:.6}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line);flex-wrap:wrap}
 .hero p{max-width:460px;color:var(--mute);font-size:clamp(15px,1.3vw,18px)}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.tags span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:12px;color:var(--fg)}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ac);color:#000;border-radius:99px;padding:20px 34px;font-weight:500;font-size:15px;will-change:transform;transition:opacity .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--ac);color:#000;border-radius:99px;padding:20px 34px;font-weight:500;font-size:15px;will-change:transform;transition:opacity .25s,transform .2s;position:relative;z-index:2}
+.btn:active{transform:scale(.98)}
 .btn.o{background:none;color:var(--fg);border:1px solid var(--line)}
 .btn.o:hover{border-color:var(--fg)}
 .mag{display:inline-block}
@@ -96,7 +97,7 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 /* briefing modal */
 #bf{position:fixed;inset:0;z-index:90;background:rgba(5,5,5,.86);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:20px;opacity:0}
 #bf.open{display:flex}
-.bf-box{width:min(680px,100%);max-height:92svh;overflow-y:auto;background:#111;border:1px solid var(--line);border-radius:12px;padding:clamp(24px,4vw,44px);position:relative}
+.bf-box{width:min(680px,100%);max-height:92svh;overflow-y:auto;overscroll-behavior:contain;background:#111;border:1px solid var(--line);border-radius:12px;padding:clamp(24px,4vw,44px);position:relative}
 .bf-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:28px}
 .bf-top h3{font-size:clamp(28px,4vw,44px);margin-top:8px}
 .bf-x{border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:13px;flex:none}
@@ -112,6 +113,7 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .bf-in:focus{border-color:var(--ac)}
 textarea.bf-in{min-height:96px;resize:vertical}
 .bf-act{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.bf-act .btn,.bf-act .btn.o{padding:16px 26px;font-size:14px}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:95;background:rgba(5,5,5,.96);display:none;flex-direction:column;opacity:0}
 #lb.open{display:flex}
@@ -226,7 +228,7 @@ textarea.bf-in{min-height:96px;resize:vertical}
 <textarea class="bf-in" id="bf-desc" placeholder="Explique rapidamente o objetivo do projeto ou o que você quer melhorar hoje..."></textarea>
 </div>
 <div class="bf-act">
-<button type="submit" class="btn">Enviar no WhatsApp ↗</button>
+<a class="btn" id="bf-wa" target="_blank" rel="noopener noreferrer">Enviar no WhatsApp ↗</a>
 <a class="btn o" id="bf-mail" href="#">Enviar por e-mail ↗</a>
 </div>
 </form>
@@ -308,8 +310,9 @@ cw.addEventListener('click',e=>{const n=e.target.closest('[data-next]'),it=e.tar
  else if(it)open(CASES[cur_i].items,+it.dataset.k)});
 
 /* briefing modal */
-const bf=$('#bf');
+const bf=$('#bf'),bfWa=$('#bf-wa'),bfMail=$('#bf-mail');
 function openBf(){
+  syncBriefingLinks();
   bf.classList.add('open');
   document.body.classList.add('lock');
   window.lenis&&lenis.stop();
@@ -353,17 +356,31 @@ function buildBriefingText(){
   if(desc)lines.push(`• Resumo: ${desc}`);
   return lines.join('\n');
 }
+function getWhatsAppUrl(){
+  const txt=buildBriefingText();
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+}
 function syncBriefingLinks(){
   const txt=buildBriefingText();
-  $('#bf-mail').href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Novo projeto — MB Design e Desenvolvimento')}&body=${encodeURIComponent(txt)}`;
+  bfWa.href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+  bfMail.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Novo projeto — MB Design e Desenvolvimento')}&body=${encodeURIComponent(txt)}`;
 }
 ['#bf-name','#bf-brand','#bf-desc'].forEach(id=>$(id).addEventListener('input',syncBriefingLinks));
 syncBriefingLinks();
 
+bfWa.addEventListener('click',()=>{
+  syncBriefingLinks();
+  const orig=bfWa.textContent;
+  bfWa.textContent='Abrindo WhatsApp...';
+  setTimeout(()=>{bfWa.textContent=orig},1800);
+});
+
 $('#bf-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const txt=buildBriefingText();
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`,'_blank','noopener');
+  const url=getWhatsAppUrl();
+  bfWa.href=url;
+  const win=window.open(url,'_blank','noopener,noreferrer');
+  if(!win){location.href=url}
 });
 
 /* lightbox */
@@ -410,7 +427,7 @@ gsap.registerPlugin(ScrollTrigger);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(window.Lenis&&!reduce){window.lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
  lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();}
-$$('a[href^="#"]').forEach(a=>{if(a.classList.contains('case')||a.id==='bf-mail')return;a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();window.lenis?lenis.scrollTo(t,{offset:0}):t.scrollIntoView({behavior:'smooth'})})});
+$$('a[href^="#"]').forEach(a=>{if(a.classList.contains('case')||a.id==='bf-mail'||a.id==='bf-wa')return;a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();window.lenis?lenis.scrollTo(t,{offset:0}):t.scrollIntoView({behavior:'smooth'})})});
 
 /* marquee reativa ao scroll */
 if(!reduce){
