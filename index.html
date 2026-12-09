@@ -220,7 +220,7 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <div class="mq"><div class="mq-track" id="mq-track"><div class="mq-item" id="mq-a">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div><div class="mq-item" id="mq-b">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div></div></div>
 
 <section class="sec" id="cases">
-<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(03) Seleção</span></div>
+<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(04) Seleção</span></div>
 <div id="cases-list"></div>
 </section>
 
@@ -331,7 +331,7 @@ const I18N={
     heroCta:'Explore nossos projetos ↗',
     casesH1:'Cases em',
     casesH2:'destaque',
-    casesCount:'(03) Seleção',
+    casesCount:'(04) Seleção',
     curView:'Ver Case',
     curZoom:'Ampliar',
     curNext:'Próximo',
@@ -409,7 +409,7 @@ const I18N={
     heroCta:'Explore our projects ↗',
     casesH1:'Featured',
     casesH2:'cases',
-    casesCount:'(03) Selection',
+    casesCount:'(04) Selection',
     curView:'View Case',
     curZoom:'Expand',
     curNext:'Next',
@@ -487,7 +487,7 @@ const I18N={
     heroCta:'Explora nuestros proyectos ↗',
     casesH1:'Proyectos',
     casesH2:'destacados',
-    casesCount:'(03) Selección',
+    casesCount:'(04) Selección',
     curView:'Ver Caso',
     curZoom:'Ampliar',
     curNext:'Siguiente',
@@ -553,6 +553,37 @@ const I18N={
 
 const CASES=[
  {
+  year:'2026',
+  cover:IMG+'cv-personalizados-capa.png',
+  items:rng('cv-personalizados',7).map(s=>({s,t:'CV Personalizados'})),
+  tr:{
+    pt:{
+      title:'CV Personalizados',
+      cat:'Branding',
+      tags:'Identidade Visual · Branding · Lettering · Produtos Personalizados',
+      about:'A marca “CV Personalizados” já tinha uma base construída, mas a identidade anterior não explorava plenamente o potencial expressivo do negócio. A nova proposta foi desenvolvida para traduzir visualmente a essência da personalização, trazendo mais fluidez, proximidade e originalidade.',
+      challenge:'As curvas do símbolo e do lettering não são apenas um recurso estético: elas comunicam flexibilidade e adaptação, refletindo a variedade de produtos e possibilidades que a gráfica oferece, como itens personalizados sob demanda.',
+      solution:'Aliadas a uma construção tipográfica mais equilibrada e a uma paleta mais refinada, essas escolhas elevam a percepção de valor da marca e reforçam seu posicionamento. O resultado é uma identidade mais coerente, memorável e alinhada com a experiencia que o cliente espera ao buscar algo único.'
+    },
+    en:{
+      title:'CV Personalizados',
+      cat:'Branding',
+      tags:'Visual Identity · Branding · Lettering · Custom Products',
+      about:'CV Personalizados already had an established foundation, yet its previous identity did not fully capture the expressive potential of the business. The new direction was crafted to visually translate the essence of customization, bringing greater fluidity, warmth, and originality.',
+      challenge:'The curves of the symbol and lettering go beyond pure aesthetics—they communicate flexibility and adaptability, reflecting the wide range of on-demand customized products offered by the print and gifting studio.',
+      solution:'Paired with a more balanced typographic structure and a refined color palette, these choices elevate perceived brand value and reinforce positioning, resulting in a cohesive, memorable identity tailored to clients seeking something unique.'
+    },
+    es:{
+      title:'CV Personalizados',
+      cat:'Branding',
+      tags:'Identidad Visual · Branding · Lettering · Productos Personalizados',
+      about:'La marca “CV Personalizados” ya contaba con una base construida, pero su identidad anterior no exploraba por completo el potencial expresivo del negocio. La nueva propuesta se desarrolló para traducir visualmente la esencia de la personalización, aportando mayor fluidez, cercanía y originalidad.',
+      challenge:'Las curvas del símbolo y del lettering no son solo un recurso estético: comunican flexibilidad y adaptación, reflejando la variedad de productos y posibilidades que ofrece el estudio en artículos personalizados bajo demanda.',
+      solution:'Sumadas a una construcción tipográfica más equilibrada y a una paleta más refinada, estas decisiones elevan la percepción de valor de la marca y refuerzan su posicionamiento, logrando una identidad coherente y memorable.'
+    }
+  }
+ },
+ {
   year:'2025',
   cover:IMG+'pericia-menezes-01.png',
   items:rng('pericia-menezes',13).map(s=>({s,t:'Perícia Menezes'})),
@@ -592,7 +623,7 @@ const CASES=[
       title:'Sathler & Spindola Advocacia',
       cat:'Social Media',
       tags:'Social Media · Direção Criativa · Estratégia de Conteúdo · Posicionamento Digital',
-      about:'Projeto de posicionamento digital voltado para a consolidação da presença online da Sathler & Spindola Advocacia. O trabalho envolveu estratégia de conteúdo, direção criativa, padronização visual e comunicação institucional, transformando temas jurídicos complexos em conteúdos acessíveis, profissionais e alinhados aos objetivos de crescimento e autoridade do escritório.',
+      about:'Projeto de posicionamento digital voltado para a consolidação da presença online da Sathler & Spindola Advocacia. O trabalho envolveu estratégia de conteúdo, direção criativa, padronização visual e comunicação institucional, transformando temas jurídicos complexos em conteúdos acessíveis, profesionales e alinhados aos objetivos de crescimento e autoridade do escritório.',
       challenge:'Traduzir temas jurídicos técnicos e sensíveis (como direito tributário, prevenção de crises e conflitos empresariais) para o ambiente digital de forma clara e acessível, sem cair em linguagem excessivamente formal ou genérica e mantendo a sobriedade e a autoridade exigidas pelo setor jurídico.',
       solution:'Estruturação de direção criativa, padronização visual e estratégia de conteúdo editorial para feed e stories, equilibrando estética sóbria, hierarquia tipográfica clara e mensagens diretas que comunicam posicionamento, confiança e proximidade com o público.'
     },
@@ -848,7 +879,7 @@ addEventListener('keydown',e=>{
   }
   if(!lb.classList.contains('open'))return;
   if(e.key==='ArrowRight')show(idx+1);
-  if(e.key==='ArrowLeft')show(idx-1);
+  if(e.key==='ArrowLeft')show(idx+1);
 });
 
 applyLang(lang);
