@@ -220,7 +220,7 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <div class="mq"><div class="mq-track" id="mq-track"><div class="mq-item" id="mq-a">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div><div class="mq-item" id="mq-b">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div></div></div>
 
 <section class="sec" id="cases">
-<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(04) Seleção</span></div>
+<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(05) Seleção</span></div>
 <div id="cases-list"></div>
 </section>
 
@@ -331,7 +331,7 @@ const I18N={
     heroCta:'Explore nossos projetos ↗',
     casesH1:'Cases em',
     casesH2:'destaque',
-    casesCount:'(04) Seleção',
+    casesCount:'(05) Seleção',
     curView:'Ver Case',
     curZoom:'Ampliar',
     curNext:'Próximo',
@@ -409,7 +409,7 @@ const I18N={
     heroCta:'Explore our projects ↗',
     casesH1:'Featured',
     casesH2:'cases',
-    casesCount:'(04) Selection',
+    casesCount:'(05) Selection',
     curView:'View Case',
     curZoom:'Expand',
     curNext:'Next',
@@ -487,7 +487,7 @@ const I18N={
     heroCta:'Explora nuestros proyectos ↗',
     casesH1:'Proyectos',
     casesH2:'destacados',
-    casesCount:'(04) Selección',
+    casesCount:'(05) Selección',
     curView:'Ver Caso',
     curZoom:'Ampliar',
     curNext:'Siguiente',
@@ -552,6 +552,37 @@ const I18N={
 };
 
 const CASES=[
+ {
+  year:'2025',
+  cover:IMG+'love-triad-capa.png',
+  items:rng('love-triad',7).map(s=>({s,t:'Love Triad'})),
+  tr:{
+    pt:{
+      title:'Love Triad',
+      cat:'Branding',
+      tags:'Identidade Visual · Branding · Casais & Noivos · Orientação Matrimonial',
+      about:'O projeto visa criar a identidade visual da Love Triad, refletindo sua missão de fortalecer casamentos e oferecer orientação e desenvolvimento pessoal para casais, especialmente noivos, durante esse importante passo de suas vidas.',
+      challenge:'Transmitir o profissionalismo da marca no ensino de princípios promotores de comunicação eficaz entre parceiros, mantendo coerência com valores judaico-cristãos sem perder acolhimento e proximidade.',
+      solution:'Construção de uma identidade visual sólida, respeitosa e contemporânea, alinhada aos objetivos de uma união matrimonial duradoura e ao acompanhamento intencional de casais e noivos.'
+    },
+    en:{
+      title:'Love Triad',
+      cat:'Branding',
+      tags:'Visual Identity · Branding · Couples & Engaged · Marriage Guidance',
+      about:'This project establishes the visual identity for Love Triad, reflecting its mission to strengthen marriages and offer guidance and personal growth for couples—especially engaged partners—during this pivotal step in their lives.',
+      challenge:'Convey the brand’s professionalism in teaching principles that foster effective communication between partners, grounded in Judeo-Christian values while remaining warm and approachable.',
+      solution:'A cohesive, respectful, and refined visual identity aligned with lasting marital union and intentional coaching for couples and engaged pairs.'
+    },
+    es:{
+      title:'Love Triad',
+      cat:'Branding',
+      tags:'Identidad Visual · Branding · Parejas y Novios · Orientación Matrimonial',
+      about:'El proyecto busca crear la identidad visual de Love Triad, reflejando su misión de fortalecer matrimonios y ofrecer orientación y desarrollo personal a parejas, especialmente novios, en este importante paso de sus vidas.',
+      challenge:'Transmitir el profesionalismo de la marca al enseñar principios que promueven una comunicación eficaz entre compañeros, alineados con valores judeocristianos con cercanía y claridad.',
+      solution:'Desarrollo de una identidad visual sólida, serena y actual, orientada a los objetivos de una unión matrimonial duradera y al acompañamiento de parejas y novios.'
+    }
+  }
+ },
  {
   year:'2026',
   cover:IMG+'cv-personalizados-capa.png',
@@ -654,7 +685,7 @@ const CASES=[
       title:'Luck Protection',
       cat:'E-commerce',
       tags:'UI/UX Design · E-commerce · Website',
-      about:'A Luck Protection iniciou suas atividades com o intuito de abranger todos aqueles que precisam de proteção individual. Após muita pesquisa, a empresa decidiu iniciar a importação de Equipamentos de Proteção Individual (EPIs), fornecendo produtos e equipamentos necessários para o mercado de trabajo tanto nacional quanto internacional. Com o compromisso de oferecer itens da melhor qualidade e com o melhor custo-benefício, a empresa busca apoiar de forma eficaz as corporações militares e empresas privadas que atuam no ramo de resgate e salvamento.',
+      about:'A Luck Protection iniciou suas atividades com o intuito de abranger todos aqueles que precisam de proteção individual. Após muita pesquisa, a empresa decidiu iniciar a importação de Equipamentos de Proteção Individual (EPIs), fornecendo produtos e equipamentos necessários para o mercado de trabalho tanto nacional quanto internacional. Com o compromisso de oferecer itens da melhor qualidade e com o melhor custo-benefício, a empresa busca apoiar de forma eficaz as corporações militares e empresas privadas que atuam no ramo de resgate e salvamento.',
       challenge:'Estruturar um website de e-commerce confiável, claro e objetivo para apresentar Equipamentos de Proteção Individual (EPIs) importados aos mercados nacional e internacional, apoiando corporações militares e empresas de resgate e salvamento com clareza de catálogo e foco em custo-benefício.',
       solution:'Desenvolvimento de experiência de e-commerce limpa e organizada, valorizando a qualidade técnica dos equipamentos, a apresentação visual dos produtos e uma navegação direta para consulta e compra.'
     },
