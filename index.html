@@ -112,6 +112,52 @@ nav a:hover,nav ul button:hover{opacity:.6}
 .pp h4{font:700 20px var(--d);margin-top:14px}.pp span{font-size:13px;color:var(--mute)}
 .svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:clamp(70px,9vw,130px);border:1px solid var(--line)}
 .svc div{background:var(--bg);padding:32px 26px;transition:background-color .35s ease}.svc b{display:block;font:700 18px var(--d);margin:40px 0 8px}.svc p{font-size:14px;color:var(--mute)}
+/* playground física */
+.pg-sec{border-top:1px solid var(--line);padding:clamp(70px,10vw,140px) var(--pad)}
+.pg-sec .hd{margin-bottom:28px}
+.pg-sec h2{font-size:clamp(36px,6vw,96px);margin-top:12px}
+#pg-reset{padding:12px 22px;font-size:13px}
+#pg-stage{position:relative;width:100%;height:clamp(320px,38vw,460px);border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden;user-select:none;touch-action:none;cursor:grab}
+#pg-stage:active{cursor:grabbing}
+.pg-body{
+  position:absolute;
+  left:0;top:0;
+  padding:12px 18px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--d);
+  font-weight:700;
+  font-size:clamp(13px,1.3vw,18px);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transform-origin:center center;
+  will-change:transform;
+  pointer-events:none;
+}
+.pg-body.ac{
+  background:var(--ac);
+  color:var(--ac-fg);
+  border-color:transparent;
+}
+.pg-body::before,.pg-body::after{
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  border:1px solid transparent;
+  width:8px;height:8px;
+}
+.pg-body::before{
+  border-top-color:var(--fg);
+  border-left-color:var(--fg);
+  inset:-5px auto auto -5px;
+}
+.pg-body::after{
+  border-bottom-color:var(--fg);
+  border-right-color:var(--fg);
+  inset:auto -5px -5px auto;
+}
 /* footer */
 footer{padding:clamp(90px,14vw,200px) var(--pad) 32px;border-top:1px solid var(--line);text-align:center}
 footer h2{font-size:clamp(48px,11vw,190px);margin:24px 0 48px}
@@ -242,6 +288,17 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <div data-r><span class="lbl">04</span><b data-i18n="svc4T">Soluções Digitais</b><p data-i18n="svc4D">Sites e sistemas sob medida para o seu negócio.</p></div>
 </div>
 </section>
+
+<section class="pg-sec" id="playground">
+<div class="hd">
+<div>
+<span class="lbl" data-i18n="pgLbl">(03.5) Playground</span>
+<h2 class="d" data-i18n="pgTitle">Arraste as peças</h2>
+</div>
+<button type="button" class="btn o" id="pg-reset" data-i18n="pgReset">Resetar peças ↻</button>
+</div>
+<div id="pg-stage" data-cur="Arrastar"></div>
+</section>
 </main>
 
 <footer id="contato">
@@ -307,6 +364,7 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 <script>
 const CONFIG={
   whatsapp:'5561998586700',
@@ -336,6 +394,7 @@ const I18N={
     curView:'Ver Case',
     curZoom:'Ampliar',
     curNext:'Próximo',
+    curDrag:'Arrastar',
     aboutLbl:'(03) Sobre',
     aboutH1:'Dois olhares,',
     aboutH2:'um estúdio.',
@@ -351,6 +410,23 @@ const I18N={
     svc3D:'Páginas rápidas, elegantes e orientadas a resultado.',
     svc4T:'Soluções Digitais',
     svc4D:'Sites e sistemas sob medida para o seu negócio.',
+    pgLbl:'(03.5) Playground',
+    pgTitle:'Arraste as peças',
+    pgReset:'Resetar peças ↻',
+    pgWords:[
+      {t:'UI/UX',ac:false},
+      {t:'BRANDING',ac:true},
+      {t:'LANDING PAGES',ac:false},
+      {t:'SOCIAL MEDIA',ac:false},
+      {t:'FULL STACK',ac:false},
+      {t:'SYSTEMS',ac:true},
+      {t:'SOB MEDIDA',ac:false},
+      {t:'MOTION',ac:false},
+      {t:'TIPOGRAFIA',ac:false},
+      {t:'CRAFT',ac:false},
+      {t:'CONVERSÃO',ac:true},
+      {t:'BUILD',ac:false}
+    ],
     footLbl:'(04) Contato',
     footH1:'Vamos criar',
     footH2:'algo grande?',
@@ -414,6 +490,7 @@ const I18N={
     curView:'View Case',
     curZoom:'Expand',
     curNext:'Next',
+    curDrag:'Drag',
     aboutLbl:'(03) About',
     aboutH1:'Two perspectives,',
     aboutH2:'one studio.',
@@ -429,6 +506,23 @@ const I18N={
     svc3D:'Fast, refined pages driven by measurable results.',
     svc4T:'Digital Solutions',
     svc4D:'Custom websites and systems tailored to your business.',
+    pgLbl:'(03.5) Playground',
+    pgTitle:'Drag the pieces',
+    pgReset:'Reset pieces ↻',
+    pgWords:[
+      {t:'UI/UX',ac:false},
+      {t:'BRANDING',ac:true},
+      {t:'LANDING PAGES',ac:false},
+      {t:'SOCIAL MEDIA',ac:false},
+      {t:'FULL STACK',ac:false},
+      {t:'SYSTEMS',ac:true},
+      {t:'TAILOR-MADE',ac:false},
+      {t:'MOTION',ac:false},
+      {t:'TYPOGRAPHY',ac:false},
+      {t:'CRAFT',ac:false},
+      {t:'CONVERSION',ac:true},
+      {t:'BUILD',ac:false}
+    ],
     footLbl:'(04) Contact',
     footH1:"Let's build",
     footH2:'something big?',
@@ -492,6 +586,7 @@ const I18N={
     curView:'Ver Caso',
     curZoom:'Ampliar',
     curNext:'Siguiente',
+    curDrag:'Arrastrar',
     aboutLbl:'(03) Sobre nosotros',
     aboutH1:'Dos miradas,',
     aboutH2:'un estudio.',
@@ -507,6 +602,23 @@ const I18N={
     svc3D:'Páginas rápidas, elegantes y enfocadas en resultados.',
     svc4T:'Soluciones Digitales',
     svc4D:'Sitios y sistemas a medida para tu negocio.',
+    pgLbl:'(03.5) Playground',
+    pgTitle:'Arrastra las piezas',
+    pgReset:'Reiniciar piezas ↻',
+    pgWords:[
+      {t:'UI/UX',ac:false},
+      {t:'BRANDING',ac:true},
+      {t:'LANDING PAGES',ac:false},
+      {t:'SOCIAL MEDIA',ac:false},
+      {t:'FULL STACK',ac:false},
+      {t:'SYSTEMS',ac:true},
+      {t:'A MEDIDA',ac:false},
+      {t:'MOTION',ac:false},
+      {t:'TIPOGRAFÍA',ac:false},
+      {t:'CRAFT',ac:false},
+      {t:'CONVERSIÓN',ac:true},
+      {t:'BUILD',ac:false}
+    ],
     footLbl:'(04) Contacto',
     footH1:'¿Creamos',
     footH2:'algo grande?',
@@ -790,6 +902,119 @@ function renderCards(){
   bindCaseHoverPreview();
 }
 
+/* ===== Playground Física (Matter.js) ===== */
+const pgStage=$('#pg-stage'),pgReset=$('#pg-reset');
+let pgEngine=null,pgRunner=null,pgCards=[],pgBuilt=false;
+
+function clearPlayground(){
+  if(!window.Matter)return;
+  const {Runner,World,Engine}=Matter;
+  if(pgRunner){Runner.stop(pgRunner);pgRunner=null}
+  if(pgEngine){
+    World.clear(pgEngine.world,false);
+    Engine.clear(pgEngine);
+    pgEngine=null;
+  }
+  if(pgStage)pgStage.querySelectorAll('.pg-body').forEach(el=>el.remove());
+  pgCards=[];
+}
+
+function buildPlayground(){
+  if(!pgStage||!window.Matter)return;
+  clearPlayground();
+  const w=pgStage.clientWidth,h=pgStage.clientHeight;
+  if(!w||!h)return;
+
+  const {Engine,Runner,World,Bodies,Mouse,MouseConstraint,Events}=Matter;
+  pgEngine=Engine.create();
+  pgEngine.gravity.y=0.92;
+
+  const wallThick=80;
+  const floor=Bodies.rectangle(w/2,h+wallThick/2,w+240,wallThick,{isStatic:true});
+  const leftWall=Bodies.rectangle(-wallThick/2,h/2,wallThick,h*3,{isStatic:true});
+  const rightWall=Bodies.rectangle(w+wallThick/2,h/2,wallThick,h*3,{isStatic:true});
+  const ceiling=Bodies.rectangle(w/2,-h*1.6,w+240,wallThick,{isStatic:true});
+  World.add(pgEngine.world,[floor,leftWall,rightWall,ceiling]);
+
+  const words=t().pgWords||[];
+  const temp=words.map((item,idx)=>{
+    const el=document.createElement('div');
+    el.className='pg-body'+(item.ac?' ac':'');
+    el.textContent=item.t;
+    el.style.visibility='hidden';
+    pgStage.appendChild(el);
+    return{el,idx};
+  });
+
+  temp.forEach(({el,idx})=>{
+    const rect=el.getBoundingClientRect();
+    const bw=Math.max(rect.width,72);
+    const bh=Math.max(rect.height,38);
+    const marginX=Math.min(84,w*0.14);
+    const x=marginX+Math.random()*Math.max(40,w-marginX*2);
+    const y=-45-idx*52;
+    const angle=(Math.random()-0.5)*0.45;
+
+    const body=Bodies.rectangle(x,y,bw,bh,{
+      restitution:0.25,
+      friction:0.6,
+      frictionAir:0.015,
+      density:0.002,
+      angle
+    });
+
+    el.style.width=bw+'px';
+    el.style.height=bh+'px';
+    el.style.visibility='visible';
+
+    World.add(pgEngine.world,body);
+    pgCards.push({el,body,bw,bh});
+  });
+
+  const mouse=Mouse.create(pgStage);
+  mouse.element.removeEventListener('mousewheel',mouse.mousewheel);
+  mouse.element.removeEventListener('DOMMouseScroll',mouse.mousewheel);
+
+  const mouseConstraint=MouseConstraint.create(pgEngine,{
+    mouse,
+    constraint:{stiffness:0.18,damping:0.1,render:{visible:false}}
+  });
+  World.add(pgEngine.world,mouseConstraint);
+
+  Events.on(mouseConstraint,'startdrag',()=>{window.lenis&&lenis.stop()});
+  Events.on(mouseConstraint,'enddrag',()=>{
+    if(!cv.classList.contains('open')&&!bf.classList.contains('open')&&!document.body.classList.contains('lock')){
+      window.lenis&&lenis.start();
+    }
+  });
+
+  Events.on(pgEngine,'afterUpdate',()=>{
+    for(const c of pgCards){
+      const {x,y}=c.body.position;
+      c.el.style.transform=`translate3d(${(x-c.bw/2).toFixed(1)}px,${(y-c.bh/2).toFixed(1)}px,0) rotate(${c.body.angle.toFixed(3)}rad)`;
+    }
+  });
+
+  pgRunner=Runner.create();
+  Runner.run(pgRunner,pgEngine);
+  pgBuilt=true;
+}
+
+if(pgReset)pgReset.onclick=()=>buildPlayground();
+if(pgStage&&'IntersectionObserver' in window){
+  const pgIO=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting&&!pgBuilt)buildPlayground();
+    });
+  },{rootMargin:'140px'});
+  pgIO.observe(pgStage);
+}
+let pgResizeTimer;
+addEventListener('resize',()=>{
+  clearTimeout(pgResizeTimer);
+  pgResizeTimer=setTimeout(()=>{if(pgBuilt)buildPlayground()},220);
+});
+
 function applyLang(next){
   lang=next;
   localStorage.setItem('mb_lang',lang);
@@ -799,6 +1024,7 @@ function applyLang(next){
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(d[k]!==undefined)el.textContent=d[k]});
   $$('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;if(d[k]!==undefined)el.innerHTML=d[k]});
+  if(pgStage)pgStage.dataset.cur=d.curDrag;
   $('#hero-tags').innerHTML=d.tags.map(x=>`<span>${x}</span>`).join('');
   const mqHTML=d.tags.map(x=>`${x}<i>✦</i>`).join('');
   $('#mq-a').innerHTML=mqHTML;$('#mq-b').innerHTML=mqHTML;
@@ -810,6 +1036,7 @@ function applyLang(next){
   $('#wa').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(d.directWaMsg)}`;
   renderCards();
   syncBriefingLinks();
+  if(pgBuilt)buildPlayground();
   if(cv.classList.contains('open'))cw.innerHTML=caseHTML(cur_i);
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
@@ -942,7 +1169,7 @@ addEventListener('keydown',e=>{
   }
   if(!lb.classList.contains('open'))return;
   if(e.key==='ArrowRight')show(idx+1);
-  if(e.key==='ArrowLeft')show(idx+1);
+  if(e.key==='ArrowLeft')show(idx-1);
 });
 
 applyLang(lang);
