@@ -146,7 +146,7 @@ footer .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 <div class="mq"><div>UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i>UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div></div>
 
 <section class="sec" id="cases">
-<div class="hd"><h2 class="d"><span class="mask"><span data-h>Cases em</span></span><span class="mask"><span data-h>destaque</span></span></h2><span class="lbl" data-r>(02) Seleção</span></div>
+<div class="hd"><h2 class="d"><span class="mask"><span data-h>Cases em</span></span><span class="mask"><span data-h>destaque</span></span></h2><span class="lbl" data-r>(03) Seleção</span></div>
 <div id="cases-list"></div>
 </section>
 
@@ -204,7 +204,12 @@ const CASES=[
   about:'Projeto de posicionamento digital voltado para a consolidação da presença online da Sathler & Spindola Advocacia. O trabalho envolveu estratégia de conteúdo, direção criativa, padronização visual e comunicação institucional, transformando temas jurídicos complexos em conteúdos acessíveis, profissionais e alinhados aos objetivos de crescimento e autoridade do escritório.',
   challenge:'Traduzir temas jurídicos técnicos e sensíveis (como direito tributário, prevenção de crises e conflitos empresariais) para o ambiente digital de forma clara e acessível, sem cair em linguagem excessivamente formal ou genérica e mantendo a sobriedade e a autoridade exigidas pelo setor jurídico.',
   solution:'Estruturação de direção criativa, padronização visual e estratégia de conteúdo editorial para feed e stories, equilibrando estética sóbria, hierarquia tipográfica clara e mensagens diretas que comunicam posicionamento, confiança e proximidade com o público.',
-  items:[...rng('patrick-post',6).map(s=>({s,t:'Sathler & Spindola · Post'})),...rng('patrick-story',3).map(s=>({s,t:'Sathler & Spindola · Story'}))]}
+  items:[...rng('patrick-post',6).map(s=>({s,t:'Sathler & Spindola · Post'})),...rng('patrick-story',3).map(s=>({s,t:'Sathler & Spindola · Story'}))]},
+ {title:'Luck Protection',cat:'E-commerce',year:'2024',tags:'UI/UX Design · E-commerce · Website',cover:IMG+'luck-protection-capa.png',
+  about:'A Luck Protection iniciou suas atividades com o intuito de abranger todos aqueles que precisam de proteção individual. Após muita pesquisa, a empresa decidiu iniciar a importação de Equipamentos de Proteção Individual (EPIs), fornecendo produtos e equipamentos necessários para o mercado de trabalho tanto nacional quanto internacional. Com o compromisso de oferecer itens da melhor qualidade e com o melhor custo-benefício, a empresa busca apoiar de forma eficaz as corporações militares e empresas privadas que atuam no ramo de resgate e salvamento.',
+  challenge:'Estruturar um website de e-commerce confiável, claro e objetivo para apresentar Equipamentos de Proteção Individual (EPIs) importados aos mercados nacional e internacional, apoiando corporações militares e empresas de resgate e salvamento com clareza de catálogo e foco em custo-benefício.',
+  solution:'Desenvolvimento de experiência de e-commerce limpa e organizada, valorizando a qualidade técnica dos equipamentos, a apresentação visual dos produtos e uma navegação direta para consulta e compra.',
+  items:rng('luck-protection',5).map(s=>({s,t:'Luck Protection'}))}
 ];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
