@@ -62,7 +62,8 @@ nav .lg img{width:30px;height:30px;object-fit:contain;border-radius:6px}
 html[data-theme="light"] nav .lg img{background:#111110;padding:4px}
 .sig{display:flex;flex-direction:column;line-height:1.1}.sig b{font:700 15px var(--d)}.sig i{font:300 11px var(--b);font-style:normal;letter-spacing:.06em;opacity:.75}
 .nav-r{display:flex;align-items:center;gap:24px}
-nav ul{display:flex;gap:26px;list-style:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase;align-items:center}
+nav ul{display:flex;gap:26px;list-style:none;font:300 13px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;align-items:center}
+nav ul li,nav ul a,nav ul button{font:inherit;letter-spacing:inherit;text-transform:uppercase;line-height:1;padding:0}
 nav a:hover,nav ul button:hover{opacity:.6}
 .ctrls{display:flex;align-items:center;gap:8px}
 .lang-sw{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
@@ -220,7 +221,7 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <div class="mq"><div class="mq-track" id="mq-track"><div class="mq-item" id="mq-a">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div><div class="mq-item" id="mq-b">UI/UX<i>✦</i>Identidade Visual<i>✦</i>Landing Pages<i>✦</i>Soluções Digitais<i>✦</i></div></div></div>
 
 <section class="sec" id="cases">
-<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(05) Seleção</span></div>
+<div class="hd"><h2 class="d"><span class="mask"><span data-h data-i18n="casesH1">Cases em</span></span><span class="mask"><span data-h data-i18n="casesH2">destaque</span></span></h2><span class="lbl" data-r data-i18n="casesCount">(06) Seleção</span></div>
 <div id="cases-list"></div>
 </section>
 
@@ -231,8 +232,8 @@ html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;bord
 <p data-r data-i18n-html="aboutP1"><b>Matheus Braz</b> é UI/UX Designer e especialista em branding. Transforma estratégia em interfaces e identidades com acabamento refinado.</p>
 <p data-r data-i18n-html="aboutP2">Ao lado de <b>Breno Lopes</b>, seu sócio, fundou a <b>MB Design e Desenvolvimento</b>: design e código no mesmo time, do conceito ao produto no ar.</p></div>
 <div class="ppl">
-<div class="pp"><div class="ph"><img data-px src="./public/images/matheus.avif" alt="Matheus Braz" loading="lazy"></div><h4>Matheus Braz</h4><span data-i18n="roleMatheus">UI/UX · Branding</span></div>
-<div class="pp"><div class="ph"><img data-px src="./public/images/breno.avif" alt="Breno Lopes" loading="lazy"></div><h4>Breno Lopes</h4><span data-i18n="roleBreno">Sócio · MB Design e Desenvolvimento</span></div>
+<div class="pp"><div class="ph"><img data-px src="./public/images/matheus.avif" alt="Matheus Braz" loading="lazy"></div><h4>Matheus Braz</h4><span data-i18n="roleMatheus">UI/UX · Social Media · Branding</span></div>
+<div class="pp"><div class="ph"><img data-px src="./public/images/breno.avif" alt="Breno Lopes" loading="lazy"></div><h4>Breno Lopes</h4><span data-i18n="roleBreno">Programador Full Stack · Software Developer</span></div>
 </div></div>
 <div class="svc">
 <div data-r><span class="lbl">01</span><b data-i18n="svc1T">UI/UX Design</b><p data-i18n="svc1D">Interfaces claras, testadas e feitas para converter.</p></div>
@@ -331,7 +332,7 @@ const I18N={
     heroCta:'Explore nossos projetos ↗',
     casesH1:'Cases em',
     casesH2:'destaque',
-    casesCount:'(05) Seleção',
+    casesCount:'(06) Seleção',
     curView:'Ver Case',
     curZoom:'Ampliar',
     curNext:'Próximo',
@@ -340,8 +341,8 @@ const I18N={
     aboutH2:'um estúdio.',
     aboutP1:'<b>Matheus Braz</b> é UI/UX Designer e especialista em branding. Transforma estratégia em interfaces e identidades com acabamento refinado.',
     aboutP2:'Ao lado de <b>Breno Lopes</b>, seu sócio, fundou a <b>MB Design e Desenvolvimento</b>: design e código no mesmo time, do conceito ao produto no ar.',
-    roleMatheus:'UI/UX · Branding',
-    roleBreno:'Sócio · MB Design e Desenvolvimento',
+    roleMatheus:'UI/UX · Social Media · Branding',
+    roleBreno:'Programador Full Stack · Software Developer',
     svc1T:'UI/UX Design',
     svc1D:'Interfaces claras, testadas e feitas para converter.',
     svc2T:'Identidade Visual',
@@ -409,7 +410,7 @@ const I18N={
     heroCta:'Explore our projects ↗',
     casesH1:'Featured',
     casesH2:'cases',
-    casesCount:'(05) Selection',
+    casesCount:'(06) Selection',
     curView:'View Case',
     curZoom:'Expand',
     curNext:'Next',
@@ -418,8 +419,8 @@ const I18N={
     aboutH2:'one studio.',
     aboutP1:'<b>Matheus Braz</b> is a UI/UX Designer and branding specialist who turns strategy into refined interfaces and brand identities.',
     aboutP2:'Alongside his partner <b>Breno Lopes</b>, he founded <b>MB Design & Development</b>: design and engineering working together from concept to launch.',
-    roleMatheus:'UI/UX · Branding',
-    roleBreno:'Partner · MB Design & Development',
+    roleMatheus:'UI/UX · Social Media · Branding',
+    roleBreno:'Full Stack Programmer · Software Developer',
     svc1T:'UI/UX Design',
     svc1D:'Clear, tested interfaces built to convert.',
     svc2T:'Brand Identity',
@@ -487,7 +488,7 @@ const I18N={
     heroCta:'Explora nuestros proyectos ↗',
     casesH1:'Proyectos',
     casesH2:'destacados',
-    casesCount:'(05) Selección',
+    casesCount:'(06) Selección',
     curView:'Ver Caso',
     curZoom:'Ampliar',
     curNext:'Siguiente',
@@ -496,8 +497,8 @@ const I18N={
     aboutH2:'un estudio.',
     aboutP1:'<b>Matheus Braz</b> es Diseñador UI/UX y especialista en branding. Transforma estrategia en interfaces e identidades con acabado refinado.',
     aboutP2:'Junto a su socio <b>Breno Lopes</b>, fundó <b>MB Design y Desarrollo</b>: diseño y código en un mismo equipo, del concepto al lanzamiento.',
-    roleMatheus:'UI/UX · Branding',
-    roleBreno:'Socio · MB Design y Desarrollo',
+    roleMatheus:'UI/UX · Social Media · Branding',
+    roleBreno:'Programador Full Stack · Software Developer',
     svc1T:'Diseño UI/UX',
     svc1D:'Interfaces claras, probadas y pensadas para convertir.',
     svc2T:'Identidad Visual',
@@ -552,6 +553,37 @@ const I18N={
 };
 
 const CASES=[
+ {
+  year:'2024',
+  cover:IMG+'bodymove-capa.png',
+  items:rng('bodymove',5).map(s=>({s,t:'BodyMove'})),
+  tr:{
+    pt:{
+      title:'BodyMove',
+      cat:'Branding',
+      tags:'Identidade Visual · Branding · Redesign · Atividade Física & Pilates',
+      about:'A BodyMove tem uma sólida experiência no setor de atividade física e, mais recentemente, incorporou o pilates aos seus serviços.',
+      challenge:'Apresentar um redesign que refletisse maturidade e seriedade, alinhado à excelência que caracteriza os serviços da marca e à nova fase com o pilates.',
+      solution:'Redesign de identidade visual com postura madura, sóbria e de alta credibilidade, unindo movimento, bem-estar e consistência em cada aplicação.'
+    },
+    en:{
+      title:'BodyMove',
+      cat:'Branding',
+      tags:'Visual Identity · Branding · Redesign · Fitness & Pilates',
+      about:'BodyMove brings solid experience in the physical activity sector and has recently incorporated Pilates into its service lineup.',
+      challenge:'Deliver a redesign that conveys maturity and seriousness, aligned with the excellence that defines the brand’s services.',
+      solution:'A mature, refined visual identity redesign balancing movement, precision, and credibility across every touchpoint.'
+    },
+    es:{
+      title:'BodyMove',
+      cat:'Branding',
+      tags:'Identidad Visual · Branding · Rediseño · Actividad Física y Pilates',
+      about:'BodyMove cuenta con una sólida trayectoria en el sector de la actividad física y, más recientemente, incorporó el pilates a sus servicios.',
+      challenge:'Presentar un rediseño que reflejara madurez y seriedad, en sintonía con la excelencia que caracteriza los servicios de la marca.',
+      solution:'Rediseño de identidad visual con presencia madura y consistente, integrando movimiento, bienestar y solidez en cada pieza.'
+    }
+  }
+ },
  {
   year:'2025',
   cover:IMG+'love-triad-capa.png',
