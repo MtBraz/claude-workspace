@@ -87,22 +87,19 @@ nav a:hover,nav ul button:hover{opacity:.6}
 .mq-track{display:inline-flex;will-change:transform}
 .mq-item{display:inline-block;font:700 clamp(28px,4vw,56px) var(--d);text-transform:uppercase;letter-spacing:-.02em}
 .mq i{font-style:normal;color:var(--ac-text);margin:0 28px}
-/* cases em linha editorial */
-.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(40px,6vw,80px);gap:24px;flex-wrap:wrap}
+/* cases em linha limpa + preview no hover */
+.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:clamp(36px,5vw,70px);gap:24px;flex-wrap:wrap}
 .hd h2{font-size:clamp(44px,8vw,130px)}
 #cases-list{border-bottom:1px solid var(--line)}
-.case{display:grid;grid-template-columns:56px minmax(0,1.25fr) minmax(240px,.68fr);align-items:center;gap:clamp(18px,3.2vw,44px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line);cursor:none;transition:opacity .3s ease}
-.case:hover{opacity:.96}
-.case-num{font-size:13px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums;align-self:start;padding-top:10px;transition:color .25s ease}
+.case{position:relative;overflow:hidden;display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:clamp(16px,3vw,36px);padding:clamp(34px,4.5vw,56px) 0;border-top:1px solid var(--line);cursor:none}
+.case-num{position:relative;z-index:2;font-size:12px;letter-spacing:.14em;color:var(--mute);font-variant-numeric:tabular-nums;transition:color .25s ease}
 .case:hover .case-num{color:var(--ac-text)}
-.case-main{min-width:0}
-.case h3{font-size:clamp(30px,5.2vw,78px);transition:transform .38s cubic-bezier(.22,1,.36,1)}
-.case:hover h3{transform:translateX(8px)}
-.case .mt{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;gap:16px;flex-wrap:wrap}
-.case .mt span{color:var(--mute);font-size:13px;letter-spacing:.04em}
-.case .im{overflow:hidden;border-radius:6px;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--line);justify-self:end;width:100%}
-.case .im img{width:100%;height:122%;object-fit:cover;object-position:center top;will-change:transform;transition:transform .55s cubic-bezier(.22,1,.36,1)}
-.case:hover .im img{transform:scale(1.03)}
+.case h3{position:relative;z-index:2;font-size:clamp(30px,5.2vw,76px);transition:color .25s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.case:hover h3{color:var(--ac-text);transform:translateX(6px)}
+.case .mt{position:relative;z-index:2;display:flex;align-items:baseline;gap:22px;white-space:nowrap;color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.case .im{position:absolute;top:50%;left:56%;width:clamp(200px,22vw,300px);aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--surface);border:1px solid var(--line);pointer-events:none;z-index:1;opacity:0;transform:translate(-50%,-50%) scale(.92);transition:opacity .28s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.case:hover .im{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.case .im img{width:100%;height:100%;object-fit:cover;object-position:center top}
 /* about */
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
 .ab h2{font-size:clamp(40px,6.5vw,104px);margin:20px 0 32px}
@@ -175,9 +172,9 @@ textarea.bf-in{min-height:96px;resize:vertical}
 #cur.v{width:96px;height:96px;margin:-48px 0 0 -48px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f2f0eb;font:500 10px/1.2 var(--b);letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px;border:1px solid rgba(242,240,235,.45)}
 html[data-theme="light"] #cur.v{background:rgba(17,17,16,.78);color:#f4f2ed;border-color:rgba(255,255,255,.55)}
 #cur.s{width:56px;height:56px;margin:-28px 0 0 -28px;opacity:.28}
-@media(hover:none){#cur{display:none}.case,.it,#lb *{cursor:pointer!important}}
+@media(hover:none){#cur{display:none}.case,.it,#lb *{cursor:pointer!important}.case .im{display:none}}
 @media(hover:hover){a,button,input,textarea{cursor:none}}
-@media(max-width:860px){.case{grid-template-columns:1fr;gap:14px}.case-num{padding-top:0}.case .im{justify-self:stretch;max-width:420px}.meta,.two,.bf-row{grid-template-columns:1fr}.cw .grid{columns:2 150px}nav ul{display:none}.ab{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.grid{columns:2 150px}#lb .th{display:none}.sig i{display:none}}
+@media(max-width:860px){.case{grid-template-columns:1fr;gap:10px;padding:28px 0}.case .mt{gap:12px}.case .im{display:none}.meta,.two,.bf-row{grid-template-columns:1fr}.cw .grid{columns:2 150px}nav ul{display:none}.ab{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.grid{columns:2 150px}#lb .th{display:none}.sig i{display:none}}
 </style>
 </head>
 <body class="lock">
@@ -367,7 +364,7 @@ const I18N={
     metaSrv:'Serviços',
     secAbout:'Sobre o projeto',
     secChal:'O desafio',
-    secSol:'A solução',
+    secSol:'A solución',
     secPieces:'Peças do projeto',
     piecesWord:'peças',
     nextCase:'Próximo case',
@@ -553,6 +550,8 @@ const I18N={
   }
 };
 
+I18N.pt.secSol='A solução';
+
 const CASES=[
  {
   year:'2025',
@@ -596,7 +595,7 @@ const CASES=[
       tags:'Social Media · Direção Criativa · Estratégia de Conteúdo · Posicionamento Digital',
       about:'Projeto de posicionamento digital voltado para a consolidação da presença online da Sathler & Spindola Advocacia. O trabalho envolveu estratégia de conteúdo, direção criativa, padronização visual e comunicação institucional, transformando temas jurídicos complexos em conteúdos acessíveis, profissionais e alinhados aos objetivos de crescimento e autoridade do escritório.',
       challenge:'Traduzir temas jurídicos técnicos e sensíveis (como direito tributário, prevenção de crises e conflitos empresariais) para o ambiente digital de forma clara e acessível, sem cair em linguagem excessivamente formal ou genérica e mantendo a sobriedade e a autoridade exigidas pelo setor jurídico.',
-      solution:'Estruturação de direção criativa, padronização visual e estratégia de conteúdo editorial para feed e stories, equilibrando estética sóbria, hierarquia tipográfica clara e mensagens diretas que comunicam posicionamento, confiança e proximidade com o público.'
+      solution:'Estruturação de direção criativa, padronização visual e estratégia de contenido editorial para feed e stories, equilibrando estética sóbria, hierarquia tipográfica clara e mensagens diretas que comunicam posicionamento, confiança e proximidade com o público.'
     },
     en:{
       title:'Sathler & Spindola Law Firm',
@@ -667,13 +666,35 @@ function applyTheme(next){
 $('#th-btn').onclick=()=>applyTheme(theme==='dark'?'light':'dark');
 applyTheme(theme);
 
+function bindCaseHoverPreview(){
+  if(!matchMedia('(hover:hover)').matches)return;
+  $$('.case').forEach(row=>{
+    const im=row.querySelector('.im');
+    if(!im)return;
+    const xTo=gsap.quickTo(im,'x',{duration:.45,ease:'power3.out'});
+    const yTo=gsap.quickTo(im,'y',{duration:.45,ease:'power3.out'});
+    row.addEventListener('mousemove',e=>{
+      const r=row.getBoundingClientRect();
+      const nx=(e.clientX-r.left)/Math.max(r.width,1)-.5;
+      const ny=(e.clientY-r.top)/Math.max(r.height,1)-.5;
+      xTo(nx*140);
+      yTo(ny*18);
+    });
+    row.addEventListener('mouseleave',()=>{
+      xTo(0);
+      yTo(0);
+    });
+  });
+}
+
 function renderCards(){
   const d=t();
   $('#cases-list').innerHTML=CASES.map((_,i)=>{
     const c=getCaseData(i);
-    return `<a class="case" href="#" data-case="${i}" data-cur="${d.curView}"><span class="case-num">${pad(i+1)}</span><div class="case-main"><h3 class="d">${c.title}</h3><div class="mt"><span>${c.cat} · ${c.year}</span></div></div><div class="im"><img data-px src="${c.cover}" alt="${c.title}" ${i?'loading="lazy"':''}></div></a>`;
+    return `<a class="case" href="#" data-case="${i}" data-cur="${d.curView}"><span class="case-num">${pad(i+1)}</span><h3 class="d">${c.title}</h3><div class="mt"><span>${c.cat}</span><span>${c.year}</span></div><div class="im"><img src="${c.cover}" alt="${c.title}" ${i?'loading="lazy"':''}></div></a>`;
   }).join('');
   $$('.case').forEach(el=>el.onclick=e=>{e.preventDefault();openCase(+el.dataset.case)});
+  bindCaseHoverPreview();
 }
 
 function applyLang(next){
@@ -828,7 +849,7 @@ addEventListener('keydown',e=>{
   }
   if(!lb.classList.contains('open'))return;
   if(e.key==='ArrowRight')show(idx+1);
-  if(e.key==='ArrowLeft')show(idx+1);
+  if(e.key==='ArrowLeft')show(idx-1);
 });
 
 applyLang(lang);
@@ -890,4 +911,3 @@ tl.to(o,{v:100,duration:2.2,ease:'power2.inOut',onUpdate:()=>{cnt.textContent=Ma
 </script>
 </body>
 </html>
-```[cite: 8, 9]
